@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.4 — 2026-12-02
+
+### Changed
+
+- `read_word` takes the 16-bit register with `bytes.read_u16_be` in place of shifting and or-ing the two octets.  No signature and no answer changed.  The package needs novo 0.26.7 or later, whose reader over a `Vec[u8; N]` links no larger than the shifts on a device.
+- The package has no device program of its own.  A probe that attaches the part and reads the temperature, built in a scratch package, is 11,820 bytes before and 11,772 after on nrf52840-dk, and 7,352 bytes on nrf52-qemu before and after.
+
 ## 0.1.3 — 2026-11-23
 
 The package asks for embedded-hal-nv ^0.4.0 (was ^0.3.0) and devices-nv ^0.4.0 (was ^0.3.0), the minor of both trait packages that the other drivers and the board packages ask for, so one version of each serves a program that takes this package beside any of them.  Under the older ranges, a program that named this package and a driver on 0.4 stopped with "no version of 'embedded-hal-nv' satisfies every requirement".
